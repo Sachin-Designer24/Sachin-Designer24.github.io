@@ -1,5 +1,5 @@
 /* Service worker: caches the app shell so it opens instantly and works offline (punches queue until online). */
-var CACHE = 'att-v1';
+var CACHE = 'att-v2';
 var SHELL = ['./', './index.html', './style.css', './app.js', './config.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
