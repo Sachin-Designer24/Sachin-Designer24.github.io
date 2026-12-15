@@ -1,6 +1,6 @@
 {
   "id": "/",
-  "name": "Group Attendance",
+  "name": "PSR Group",
   "short_name": "Attendance",
   "description": "Employee attendance app for AI Expert Works, 5 Elements Entertainment, Arena Animation Anna Nagar, Nila Comics and BIGAIM. Punch in and out with selfie and location, view your attendance calendar, apply for leave and permission.",
   "start_url": "./index.html",
