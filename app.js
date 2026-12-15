@@ -101,7 +101,7 @@
     $('bal-perm').textContent = m.balances.permissionLeft + 'm';
     $('bal-grace').textContent = m.balances.graceLeft;
     $('rules-text').textContent = 'Grace ' + m.rules.grace + ' min on ' + m.rules.graceDays + ' days/month · Permission ' + m.rules.permission + ' min/month · 1 CL credited monthly' +
-      (m.rules.geofence ? ' · Punch only at office' : '') + (m.rules.selfie ? ' · Selfie required' : '');
+      (m.rules.flexi ? ' · Late is waived if full shift hours are completed' : '') + (m.rules.geofence ? ' · Punch only at office' : '') + (m.rules.selfie ? ' · Selfie required' : '');
     $('nav-admin').classList.toggle('hidden', !isAdmin());
     var n = m.adminPending || 0; $('nav-admin-n').textContent = n; $('nav-admin-n').classList.toggle('hidden', !n);
     $('adm-pending-n').textContent = n; $('adm-pending-n').classList.toggle('hidden', !n);
