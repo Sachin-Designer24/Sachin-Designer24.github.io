@@ -97,10 +97,12 @@
     $('login-title').textContent = m.rules.appName || 'Group Attendance';
     $('today-date').textContent = fmtDate(m.date);
     renderToday(m.today);
-    $('bal-cl').textContent = m.balances.cl;
+    $('bal-cl').textContent = m.balances.clEligible || m.balances.cl ? m.balances.cl : '–';
+    var clNote = !m.balances.clEligible && m.balances.clEligibleFrom ? ' · CL from ' + fmtDate(m.balances.clEligibleFrom) : '';
+    $('rules-text').dataset.phase = (m.balances.phase || '') + clNote;
     $('bal-perm').textContent = m.balances.permissionLeft + 'm';
     $('bal-grace').textContent = m.balances.graceLeft;
-    $('rules-text').textContent = 'Grace ' + m.rules.grace + ' min on ' + m.rules.graceDays + ' days/month · Permission ' + m.rules.permission + ' min/month · 1 CL credited monthly' +
+    $('rules-text').textContent = ($('rules-text').dataset.phase ? $('rules-text').dataset.phase + ' · ' : '') + 'Grace ' + m.rules.grace + ' min on ' + m.rules.graceDays + ' days/month · Permission ' + m.rules.permission + ' min/month · 1 CL credited monthly' +
       (m.rules.flexi ? ' · Late is waived if full shift hours are completed' : '') + (m.rules.geofence ? ' · Punch only at office' : '') + (m.rules.selfie ? ' · Selfie required' : '');
     $('nav-admin').classList.toggle('hidden', !isAdmin());
     var n = m.adminPending || 0; $('nav-admin-n').textContent = n; $('nav-admin-n').classList.toggle('hidden', !n);
@@ -343,7 +345,7 @@
     d.employees.forEach(function (e) {
       var it = document.createElement('div'); it.className = 'item';
       it.innerHTML = '<div class="title">' + esc(e.name) + ' <span class="muted small">' + esc(e.code) + '</span>' + (String(e.status).toLowerCase() !== 'active' ? '<span class="tag">inactive</span>' : '') + '</div>' +
-        '<div class="sub">' + esc(e.company) + ' · ' + esc(e.shift) + ' · ' + esc(e.type || '') + ' · joined ' + esc(e.doj) + ' · CL balance <b>' + esc(e.cl) + '</b></div>';
+        '<div class="sub">' + esc(e.company) + ' · ' + esc(e.shift) + ' · ' + esc(e.phase || e.type || '') + ' · joined ' + esc(e.doj) + ' · CL balance <b>' + esc(e.cl) + '</b></div>';
       it.onclick = function () { S.calMonth = monthStr(); page('calendar'); loadCalendar(e.code); };
       el.appendChild(it);
     });
@@ -371,7 +373,7 @@
     $('payroll-csv').disabled = !p; $('payroll-lock').disabled = !p;
     if (!p) { el.innerHTML = '<div class="muted center small" style="padding:16px">Choose company and month, then Generate.</div>'; return; }
     $('payroll-lock').textContent = p.locked ? 'Unlock month' : 'Lock month';
-    var show = ['EmpCode', 'Name', 'WorkingDays', 'Present', 'HalfDays', 'Absent', 'Incomplete', 'PaidLeave', 'LateMarks', 'LatePenaltyLop', 'OtHours', 'TotalLop', 'PayableDays', 'SalaryPayable'];
+    var show = ['EmpCode', 'Name', 'Phase', 'WorkingDays', 'Present', 'HalfDays', 'Absent', 'Incomplete', 'PaidLeave', 'LateMarks', 'LatePenaltyLop', 'TotalLop', 'PayableDays', 'PayBasis', 'SalaryPayable'];
     var idx = show.map(function (h) { return p.headers.indexOf(h); });
     var html = '<table><tr>' + show.map(function (h) { return '<th>' + h.replace(/([A-Z])/g, ' $1').trim() + '</th>'; }).join('') + '</tr>';
     p.rows.forEach(function (r) { html += '<tr>' + idx.map(function (i) { return '<td>' + esc(r[i]) + '</td>'; }).join('') + '</tr>'; });
